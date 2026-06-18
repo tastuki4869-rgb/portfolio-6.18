@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上野 竜生 | ポートフォリオ - 理想を形にするWeb制作</title>
+    <!-- 検索エンジン向けのページ説明（SEO対策） -->
+    <meta name="description" content="山形県在住のWebデザイナー・コーダー、上野竜生のポートフォリオサイトです。営業職の経験を活かし、お客様の理想を形にするWeb制作を丁寧に行います。">
+    <!-- 共通スタイルシートの読み込み -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 
+      全体のラッパーコンテナ。
+      ホーム画面全体の背景としてウォームベージュ（.home-page）を指定しています。
+    -->
+    <div class="app-container home-page">
+
+        <!-- 
+          ヘッダーとヒーローエリアをグループ化するラッパー。
+          背景画像（ノートパソコン）は完全に廃止されたため、シンプルなレイアウト用コンテナとなっています。
+        -->
+        <div class="hero-wrapper">
+            
+            <!-- ヘッダー領域（共通ナビゲーション） -->
+            <header>
+                <div class="logo">
+                    <a href="index.html">Tatsuki Ueno</a>
+                </div>
+                <nav>
+                    <ul class="nav-list">
+                        <li><a href="index.html#about">自己紹介</a></li>
+                        <li><a href="index.html#skills">スキル紹介</a></li>
+                        <li><a href="works.html">制作実績</a></li>
+                        <li><a href="contact.html">お問い合わせ</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <!-- ヒーローエリア -->
+            <section id="hero" class="hero">
+                <h1 class="hero-title">理想を形に</h1>
+                <p class="hero-subtitle">Tatsuki Ueno Portfolio</p>
+            </section>
+            
+        </div>
+
+        <!-- メインコンテンツ領域 -->
+        <main>
+            <!-- 自己紹介セクション -->
+            <section id="about">
+                <h2 class="section-title">自己紹介</h2>
+                <div class="about-content">
+                    <!-- ユーザー様のご要望に基づき、冒頭の「私は上野竜生と申します。」を削除しました -->
+                    <p class="about-text">
+                        山形県在住で現在、観光土産を扱った営業をしています。仕事の合間を使いウェブ制作をしていきますので対応が少し遅れることもあると思いますがお客様の理想を形にできるように精一杯対応させていただきます。よろしくお願いいたします。
+                    </p>
+                    
+                    <!-- SNSリンク（公式ブランドカラー） -->
+                    <div class="sns-links">
+                        <!-- Instagramリンク -->
+                        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="sns-btn sns-instagram" id="btn-instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            Instagram
+                        </a>
+                        <!-- X (旧Twitter) リンク -->
+                        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="sns-btn sns-x" id="btn-x">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+                            </svg>
+                            X
+                        </a>
+                        <!-- LINE リンク -->
+                        <a href="https://line.me/" target="_blank" rel="noopener noreferrer" class="sns-btn sns-line" id="btn-line">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5C21 7.08 16.97 3.5 12 3.5S3 7.08 3 11.5c0 3.93 3.19 7.18 7.5 7.84.44.09.7.27.77.53l.2 1.34c.05.3.26.43.46.28l1.72-1.28c.45-.33.9-.45 1.35-.45 3.93 0 6-3.08 6-7.84z"></path>
+                            </svg>
+                            LINE
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- スキル紹介セクション（アピールコメントをカード内に統合） -->
+            <section id="skills">
+                <h2 class="section-title">スキル紹介</h2>
+                <div class="skills-container">
+                    <p class="skills-text">
+                        HTML/CSS/JavaScript を使用しお客様の理想を形にします。
+                    </p>
+                    
+                    <!-- 使用言語一覧 -->
+                    <div class="skills-list">
+                        <div class="skill-item">HTML5</div>
+                        <div class="skill-item">CSS3</div>
+                        <div class="skill-item">JavaScript (ES6+)</div>
+                    </div>
+
+                    <!-- 統合されたアピールコメント領域 -->
+                    <div class="integrated-appeal">
+                        <p class="integrated-appeal-text">
+                            私はウェブデザイナーとしては経験が浅く頼りない部分もあるかもしれませんが、営業職のスキルを活かし真摯にお客様と向き合います。
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- フッター領域（共通ナビゲーション） -->
+        <footer>
+            <nav>
+                <ul class="footer-nav">
+                    <li><a href="index.html#about">自己紹介</a></li>
+                    <li><a href="index.html#skills">スキル紹介</a></li>
+                    <li><a href="works.html">制作実績</a></li>
+                    <li><a href="contact.html">お問い合わせ</a></li>
+                </ul>
+            </nav>
+            <p class="copyright">&copy; 2026 Tatsuki Ueno. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- 共通JavaScriptの読み込み -->
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+/* 
+ * ポートフォリオ共通スタイルシート（改訂版第3版）
+ * 
+ * ページごとの固有背景色、SNS公式ブランドカラー、
+ * および制作実績カードへの本物スクリーンショット画像のレイアウトスタイルを実装しています。
+ * 背景画像（ノートパソコン）は完全に廃止されています。
+ */
+
+/* Google Fonts から明朝体（Noto Serif JP）をインポートします */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&display=swap');
+
+/* デザインシステム定義（共通変数） */
+:root {
+    /* 主要な配色 */
+    --color-text: #180614;               /* テキストカラー（指定の濃い暗紫・焦げ茶色） */
+    
+    /* 各ページ・エリアの個別背景色（画像は使用せず、落ち着いた単色にします） */
+    --color-bg-home-body: #fcfaf7;       /* ホーム全体の落ち着いたウォームベージュ */
+    --color-bg-works: #f5f2eb;           /* 制作実績ページ用の落ち着いたアースベージュ */
+    --color-bg-contact: #edeae2;         /* お問い合わせページ用の静かなアースグレーベージュ */
+    
+    --color-bg-card: rgba(255, 255, 255, 0.85);    /* 実績カードなどの背景用半透明白 */
+    --color-accent: #8c6a50;             /* アクセントとしての落ち着いたブラウントーン */
+    --color-border: rgba(24, 6, 20, 0.12); /* 薄い境界線の色 */
+    
+    /* フォント指定 */
+    --font-serif: 'Noto Serif JP', 'Georgia', serif; /* 美しい明朝体 */
+}
+
+/* 全体の初期設定とリセット */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* パディングを含めたサイズ計算にする設定 */
+}
+
+html {
+    scroll-behavior: smooth; /* ページ内リンクでスクロールする際、滑らかに動くようにします */
+}
+
+body {
+    font-family: var(--font-serif);
+    color: var(--color-text);
+    line-height: 1.8;
+    min-height: 100vh;
+}
+
+/* アプリケーション全体を包むコンテナ（ページごとの背景色を適用するためのベース） */
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ページごとの固有背景色のクラス */
+.home-page {
+    background-color: var(--color-bg-home-body);
+}
+
+.works-page {
+    background-color: var(--color-bg-works);
+}
+
+.contact-page {
+    background-color: var(--color-bg-contact);
+}
+
+/* 
+ * ホーム画面の「ヘッダー ＋ ヒーローエリア」を囲むラッパー
+ * ストケシア（青紫の花）の画像を背景として設定しています。
+ * スクロールすると画像も普通に一緒に上に動きます（固定はしません）。
+ */
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    background-image: url('../images/stokesia.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 
+ * 背景花画像の上に薄いベージュの半透明フィルターを重ねるための疑似要素（::before）
+ * これにより、明朝体の文字が背景に溶け込まず、くっきりと読めるようになります。
+ */
+.hero-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0; /* 上下左右すべて0にして全体を覆う */
+    background-color: rgba(252, 250, 247, 0.72); /* 半透明のウォームベージュ */
+    pointer-events: none; /* クリックなどの操作を妨げないようにする設定 */
+}
+
+/* ヘッダーデザイン */
+header {
+    width: 100%;
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    position: relative; /* ::before疑似要素（オーバーレイ）より前面に表示するための設定 */
+    z-index: 1;
+}
+
+.logo a {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+    letter-spacing: 0.15em; /* 文字と文字の間隔を広げて高級感を出します */
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 3rem; /* メニュー項目間の余白 */
+}
+
+.nav-list a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    position: relative;
+    padding-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+    transition: opacity 0.3s ease;
+}
+
+.nav-list a:hover {
+    opacity: 0.6; /* マウスを載せたときに少し薄くする */
+}
+
+/* メニューの下線がふわっと現れるアニメーション */
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-text);
+    transform-origin: bottom right;
+    transition: transform 0.4s ease-out;
+}
+
+.nav-list a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* 選択中のページを示すアクティブクラス */
+.nav-list a.active::after {
+    transform: scaleX(1);
+}
+
+/* メイン領域 */
+main {
+    flex: 1; /* コンテンツが少なくてもフッターを最下部に固定するための設定 */
+}
+
+/* 各セクションの余白と幅の定義 */
+section {
+    padding: 9rem 4rem; /* 上下の余白（9rem）を大きくとり、すっきりとした贅沢な空気感を作ります */
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ヒーローエリア（トップの一番目立つ部分） */
+.hero {
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+    position: relative; /* オーバーレイより前面に表示するための設定 */
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    margin-bottom: 2rem;
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    opacity: 0.8;
+}
+
+/* セクションの見出し */
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background-color: var(--color-text);
+    margin: 1.2rem auto 0;
+}
+
+/* 自己紹介セクション */
+.about-content {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.about-text {
+    margin-bottom: 3.5rem;
+    font-size: 1.05rem;
+    line-height: 2.2; /* 行間を広げて読みやすくします */
+    letter-spacing: 0.08em;
+    text-align: justify; /* 両端揃えで美しく配置 */
+}
+
+/* SNSボタンエリア */
+.sns-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* ボタンが増えたため折り返しを許可 */
+    gap: 1.8rem;
+}
+
+.sns-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 2.2rem;
+    border: none; /* ボーダーレスに */
+    color: #fff;  /* 公式カラーは白文字にします */
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* ホバー時に少し上に浮き上がり、不透明度を調整する演出 */
+.sns-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+/* SNS公式ブランドカラー */
+.sns-instagram {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285ae5 90%);
+}
+
+.sns-x {
+    background-color: #000000;
+}
+
+.sns-line {
+    background-color: #06C755;
+}
+
+/* スキル紹介セクション */
+.skills-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: var(--color-bg-card);
+    padding: 4rem 3.5rem;
+    border: 1px solid var(--color-border);
+}
+
+.skills-text {
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+    text-align: center;
+    letter-spacing: 0.08em;
+}
+
+.skills-list {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+}
+
+.skill-item {
+    font-size: 1.15rem;
+    font-weight: 500;
+    padding: 0.6rem 2rem;
+    border-bottom: 1px solid var(--color-text);
+    letter-spacing: 0.1em;
+}
+
+/* 統合されたアピールメッセージ */
+.integrated-appeal {
+    border-top: 1px dashed var(--color-border);
+    padding-top: 3rem;
+}
+
+.integrated-appeal-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.1em;
+}
+
+.integrated-appeal-text {
+    font-size: 1.05rem;
+    line-height: 2.1;
+    letter-spacing: 0.08em;
+    text-align: justify;
+}
+
+/* 制作実績一覧（works.html） */
+.works-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+/* 
+ * 1枚の実績カード。
+ * 上部に画像がピッタリ入るようにするため、paddingを0にし、
+ * はみ出た画像を角丸（もしあれば）に合わせるため overflow: hidden にします。
+ */
+.work-card {
+    flex: 0 1 calc(33.333% - 1.67rem);
+    min-width: 290px;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+    text-decoration: none;
+    color: var(--color-text);
+    overflow: hidden;
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(24, 6, 20, 0.07);
+    border-color: var(--color-text);
+}
+
+/* 実際のスクリーンショット画像を収めるコンテナ */
+.work-image-container {
+    width: 100%;
+    height: 180px; /* 画像の高さを180pxに固定 */
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* スクリーンショット画像自体の調整 */
+.work-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* 比率を保って枠いっぱいに広げる */
+    object-position: top;   /* サイトの最上部（ヘッダー付近）が見えるように上寄せ */
+    transition: transform 0.5s ease; /* ホバーズーム用のトランジション */
+}
+
+/* カードをホバーした際、画像が少しズームインする滑らかな演出 */
+.work-card:hover .work-image {
+    transform: scale(1.05);
+}
+
+/* カード内のテキスト情報コンテナ（余白を設定） */
+.work-info {
+    padding: 2rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1; /* 残りの高さをすべて埋める */
+}
+
+.work-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.work-description {
+    font-size: 0.88rem;
+    opacity: 0.8;
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+    flex-grow: 1;
+}
+
+.work-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.work-link::after {
+    content: '→';
+    transition: transform 0.3s ease;
+}
+
+.work-card:hover .work-link::after {
+    transform: translateX(5px);
+}
+
+/* お問い合わせフォーム（contact.html） */
+.contact-intro {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 3.5rem;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    padding: 4.5rem 3.5rem;
+}
+
+.form-group {
+    margin-bottom: 2.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-text);
+}
+
+textarea.form-control {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1.1rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: #fff;
+    background-color: var(--color-text);
+    border: 1px solid var(--color-text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.15em;
+}
+
+.submit-btn:hover {
+    background-color: transparent;
+    color: var(--color-text);
+}
+
+.success-banner {
+    display: none;
+    background-color: rgba(140, 106, 80, 0.1);
+    border: 1px solid var(--color-accent);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.form-control.is-invalid {
+    border-color: #a34c4c;
+}
+
+.error-message {
+    color: #a34c4c;
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    display: none;
+}
+
+/* フッターデザイン */
+footer {
+    width: 100%;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.footer-nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: opacity 0.3s;
+}
+
+.footer-nav a:hover {
+    opacity: 0.6;
+}
+
+.copyright {
+    opacity: 0.5;
+    letter-spacing: 0.08em;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    header {
+        padding: 2rem;
+        flex-direction: column;
+        gap: 1.8rem;
+    }
+    
+    .nav-list {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    section {
+        padding: 5rem 2rem;
+    }
+
+    .hero {
+        height: 50vh; /* 画像がないため、高さを少し控えめに調整 */
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .work-card {
+        flex: 0 1 100%;
+    }
+
+    .skills-container, .contact-container {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .sns-links {
+        gap: 1rem;
+    }
+
+    .sns-btn {
+        padding: 0.7rem 1.5rem;
+        width: 100%;
+        justify-content: center;
+    }
+}
