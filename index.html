@@ -27,12 +27,18 @@
                 <div class="logo">
                     <a href="index.html">Tatsuki Ueno</a>
                 </div>
+                <!-- ハンバーガーボタン（スマホ表示時のみ表示される三本線のメニューボタン） -->
+                <button class="hamburger" id="hamburger-btn" aria-label="メニューを開く" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
                 <nav>
                     <ul class="nav-list">
-                        <li><a href="index.html#about">自己紹介</a></li>
-                        <li><a href="index.html#skills">スキル紹介</a></li>
-                        <li><a href="works.html">制作実績</a></li>
-                        <li><a href="contact.html">お問い合わせ</a></li>
+                        <li><a href="#about">自己紹介</a></li>
+                        <li><a href="#skills">スキル紹介</a></li>
+                        <li><a href="#works">制作実績</a></li>
+                        <li><a href="#contact">お問い合わせ</a></li>
                     </ul>
                 </nav>
             </header>
@@ -109,16 +115,148 @@
                     </div>
                 </div>
             </section>
+
+            <!-- 制作実績一覧セクション（フル幅の背景ラッパー） -->
+            <div class="works-page">
+                <section id="works">
+                    <h2 class="section-title">制作実績</h2>
+                    
+                    <div class="works-grid">
+                        
+                        <a href="https://homework-5-18.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-card" id="work-1">
+                            <div class="work-image-container">
+                                <img src="images/work-homework.png" alt="Web制作 基礎課題のスクリーンショット" class="work-image">
+                            </div>
+                            <div class="work-info">
+                                <h3>Web制作 基礎課題</h3>
+                                <p class="work-description">
+                                    セマンティック（意味が通る正しい）なHTMLマークアップと、レスポンシブデザインの基礎を実証するWebサイトコーディング課題です。丁寧な余白設計で読みやすさを追求しています。
+                                </p>
+                                <div class="work-link">サイトを見る</div>
+                            </div>
+                        </a>
+
+                        <a href="https://cafe-blossom-5-20.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-card" id="work-2">
+                            <div class="work-image-container">
+                                <img src="images/work-cafe.png" alt="Cafe Blossomのスクリーンショット" class="work-image">
+                            </div>
+                            <div class="work-info">
+                                <h3>Cafe Blossom (カフェサイト)</h3>
+                                <p class="work-description">
+                                    落ち着いた雰囲気の架空のカフェ「Blossom」のWebサイトです。お店のコンセプトが伝わる温かみのあるカラー選びと、メニューが見やすいすっきりとしたレイアウトを意識しました。
+                                </p>
+                                <div class="work-link">サイトを見る</div>
+                            </div>
+                        </a>
+
+                        <a href="https://hair-salon-riche-5-21.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-card" id="work-3">
+                            <div class="work-image-container">
+                                <img src="images/work-salon.png" alt="Hair Salon Richeのスクリーンショット" class="work-image">
+                            </div>
+                            <div class="work-info">
+                                <h3>Hair Salon Riche (サロンサイト)</h3>
+                                <p class="work-description">
+                                    プライベートヘアサロンの紹介サイトです。洗練された高級感のあるスタイリングをベースに、店舗情報やメニュー、予約への導線をスムーズに繋げるUIを設計しました。
+                                </p>
+                                <div class="work-link">サイトを見る</div>
+                            </div>
+                        </a>
+
+                        <a href="https://next-bridge-5-24.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-card" id="work-4">
+                            <div class="work-image-container">
+                                <img src="images/work-corporate.png" alt="Next Bridgeのスクリーンショット" class="work-image">
+                            </div>
+                            <div class="work-info">
+                                <h3>Next Bridge (コーポレートサイト)</h3>
+                                <p class="work-description">
+                                    先進的で信頼感のある企業サイトをイメージした制作実績です。サービスの特長や事業内容を論理的かつシンプルに伝えられるよう、グリッドレイアウトを採用して情報を整理しています。
+                                </p>
+                                <div class="work-link">サイトを見る</div>
+                            </div>
+                        </a>
+
+                        <a href="https://trattoria-solef-5-25.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-card" id="work-5">
+                            <div class="work-image-container">
+                                <img src="images/work-restaurant.png" alt="Trattoria Solefのスクリーンショット" class="work-image">
+                            </div>
+                            <div class="work-info">
+                                <h3>Trattoria Solef (レストラン)</h3>
+                                <p class="work-description">
+                                    イタリアンレストランの紹介サイトです。美味しそうな料理写真を主役にし、店舗の明るく開放的な雰囲気を表現しました。アクセス情報や営業時間など、必要な情報にすぐ辿り着ける構造です。
+                                </p>
+                                <div class="work-link">サイトを見る</div>
+                            </div>
+                        </a>
+
+                        <a href="https://urban-closet-5-29.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-card" id="work-6">
+                            <div class="work-image-container">
+                                <img src="images/work-apparel.png" alt="Urban Closetのスクリーンショット" class="work-image">
+                            </div>
+                            <div class="work-info">
+                                <h3>Urban Closet (セレクトショップ)</h3>
+                                <p class="work-description">
+                                    ファッションのセレクトショップをイメージしたサイトです。トレンド感を意識したスタイリッシュな余白とタイポグラフィで、洗練されたアパレルブランドの世界観を表現しています。
+                                </p>
+                                <div class="work-link">サイトを見る</div>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+            </div>
+
+            <!-- お問い合わせセクション（フル幅の背景ラッパー） -->
+            <div class="contact-page">
+                <section id="contact">
+                    <h2 class="section-title">お問い合わせ</h2>
+                    
+                    <p class="contact-intro">
+                        お仕事のご相談やご質問など、どうぞ気軽にお問い合わせください。
+                    </p>
+
+                    <div class="contact-container">
+                        
+                        <div id="success-banner" class="success-banner">
+                            メッセージの送信（デモ）が完了いたしました。<br>
+                            お問い合わせいただきありがとうございます。
+                        </div>
+
+                        <form id="contact-form" novalidate>
+                            
+                            <div class="form-group">
+                                <label for="user-name">お名前（必須）</label>
+                                <input type="text" id="user-name" name="name" class="form-control" placeholder="例：山田 太郎">
+                                <div id="error-name" class="error-message">お名前を入力してください。</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-email">メールアドレス（必須）</label>
+                                <input type="email" id="user-email" name="email" class="form-control" placeholder="例：example@domain.com">
+                                <div id="error-email" class="error-message">有効なメールアドレスを入力してください。</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-message">お問い合わせ内容（必須）</label>
+                                <textarea id="user-message" name="message" class="form-control" placeholder="ご相談内容やご依頼の詳細をご記入ください。"></textarea>
+                                <div id="error-message" class="error-message">お問い合わせ内容を入力してください。</div>
+                            </div>
+
+                            <button type="submit" class="submit-btn" id="btn-submit">送信する</button>
+
+                        </form>
+                    </div>
+                </section>
+            </div>
         </main>
 
         <!-- フッター領域（共通ナビゲーション） -->
         <footer>
             <nav>
                 <ul class="footer-nav">
-                    <li><a href="index.html#about">自己紹介</a></li>
-                    <li><a href="index.html#skills">スキル紹介</a></li>
-                    <li><a href="works.html">制作実績</a></li>
-                    <li><a href="contact.html">お問い合わせ</a></li>
+                    <li><a href="#about">自己紹介</a></li>
+                    <li><a href="#skills">スキル紹介</a></li>
+                    <li><a href="#works">制作実績</a></li>
+                    <li><a href="#contact">お問い合わせ</a></li>
                 </ul>
             </nav>
             <p class="copyright">&copy; 2026 Tatsuki Ueno. All Rights Reserved.</p>

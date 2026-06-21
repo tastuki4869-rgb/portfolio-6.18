@@ -7,9 +7,38 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     
+    // --- 0. ハンバーガーメニューの開閉制御 ---
+    // スマホ表示時のみ表示される三本線のボタンです
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('header nav');
+
+    if (hamburger && nav) {
+        // ハンバーガーボタンをクリックしたときの処理
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('is-open'); // ×マークに切り替え
+            nav.classList.toggle('nav-open');      // メニューの展開・折り畳み
+        });
+
+        // メニューのリンクをクリックしたらメニューを閉じる
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('is-open');
+                nav.classList.remove('nav-open');
+            });
+        });
+
+        // メニュー外（画面の他の部分）をタップしたらメニューを閉じる
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !nav.contains(e.target)) {
+                hamburger.classList.remove('is-open');
+                nav.classList.remove('nav-open');
+            }
+        });
+    }
+    
     // --- 1. スクロール監視によるナビゲーションメニューのアクティブ化 ---
     // トップページ（index.html）内のセクションと、ヘッダー内のナビゲーションリンクを取得します
-    const sections = document.querySelectorAll('main > section');
+    const sections = document.querySelectorAll('main section');
     const navLinks = document.querySelectorAll('header nav ul li a');
 
     // index.htmlでのみ実行されるように、セクションが存在するかチェックします
